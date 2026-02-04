@@ -1,0 +1,15 @@
+<tr>
+    <th>Product</th>
+    <th>Qty</th>
+    <th>Total</th>
+    <th>Status</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>{{ order.product.name }}</td>
+    <td>{{ order.quantity }}</td>
+    <td>₹{{ order.total_price }}</td>
+    <td>{{ order.status }}</td>
+</tr>
+{% endfor %}

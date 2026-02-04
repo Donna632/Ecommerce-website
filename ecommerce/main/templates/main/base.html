@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}MyShop{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container flex-between">
+    <a href="{% url 'home' %}" class="logo-link">
+    <div class="logo">
+        <span class="logo-icon">🛍️</span>
+        <span class="logo-text">My<span>Shop</span></span>
+    </div>
+</a>
+
+    <nav class="main-nav">
+      <a href="/collections/">Collections</a>
+      <a href="/users/login/">Login</a>
+      <a href="/users/cart/">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container mt-20">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer mt-30">
+  <div class="container text-center p-20">
+    <small class="text-muted">© {{ now|date:"Y" }} MyShop. Built with ❤️</small>
+  </div>
+</footer>
+
+</body>
+</html>

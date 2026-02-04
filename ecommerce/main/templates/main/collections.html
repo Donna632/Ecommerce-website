@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Collections - MyShop{% endblock %}
+
+{% block content %}
+<section>
+  <div class="flex-between mb-20">
+    <div>
+      <h2>Collections</h2>
+      <p class="text-muted">Browse all available products</p>
+    </div>
+  </div>
+
+  <div class="grid mt-20">
+    {% for product in products %}
+    <div class="card">
+      <img class="product-thumb" src="{{ product.image.url }}" alt="{{ product.name }}">
+      <h4 class="mt-10">{{ product.name }}</h4>
+      <p class="text-primary">₹ {{ product.price }}</p>
+
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <button class="btn btn-primary mt-10" type="submit" style="width:100%">Add to Cart</button>
+      </form>
+      {% else %}
+      <a class="btn btn-primary mt-10" href="{% url 'login' %}?next={% url 'collections' %}" style="width:100%;text-align:center">Add to Cart</a>
+      {% endif %}
+    </div>
+    {% empty %}
+    <p class="mt-20">No products found.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'main/base.html' %}
+
+{% block title %}My Orders - MyShop{% endblock %}
+
+{% block extra_head %}
+<style>
+  .order-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 16px; }
+  .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eef2ff; padding-bottom: 12px; margin-bottom: 12px; }
+  .order-header h4 { margin: 0; font-size: 16px; }
+  .order-meta { font-size: 13px; color: #6b7280; }
+  .order-items { margin: 12px 0; }
+  .order-item { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+  .order-item-left { color: #495057; }
+  .order-item-right { font-weight: 600; color: #16213e; }
+  .order-total { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #eef2ff; font-weight: 700; font-size: 16px; }
+  .status-badge { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .status-pending { background: #fef3c7; color: #92400e; }
+  .status-shipped { background: #d1fae5; color: #065f46; }
+  .status-delivered { background: #d1e7dd; color: #0f5132; }
+  .empty-state { text-align: center; padding: 60px 20px; color: #64748b; }
+  .empty-state p { margin: 10px 0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section>
+  <div class="mb-20">
+    <h2>My Orders</h2>
+    <p class="text-muted">View and track your orders</p>
+  </div>
+
+  {% if orders %}
+  <div>
+    {% for order in orders %}
+    <div class="order-card">
+      <div class="order-header">
+        <div>
+          <h4>Order #{{ order.id }}</h4>
+          <p class="order-meta">{{ order.order_date|date:"M d, Y" }}</p>
+        </div>
+        <span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span>
+      </div>
+
+      <div class="order-items">
+        <div class="order-item">
+          <span class="order-item-left">{{ order.product.name }}</span>
+        </div>
+        <div class="order-item">
+          <span class="order-item-left">Qty: {{ order.quantity }}</span>
+          <span class="order-item-right">₹{{ order.quantity }} × ₹{{ order.total_price|floatformat:0 }}</span>
+        </div>
+      </div>
+
+      <div class="order-total">
+        <span>Total</span>
+        <span>₹{{ order.total_price }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <h3>No orders yet</h3>
+    <p>Start shopping to place your first order.</p>
+    <a class="btn btn-primary mt-20" href="/collections/">Browse Products</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

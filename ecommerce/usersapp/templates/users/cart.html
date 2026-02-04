@@ -1,0 +1,98 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}My Cart - MyShop{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+<style>
+  .cart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  .product-row { display: flex; gap: 14px; padding: 12px; border-radius: 8px; background: #fbfbfd; align-items: center; }
+  .product-thumb { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; background: #f0f2f5; }
+  .product-meta { flex: 1; }
+  .product-name { font-weight: 600; color: #16213e; margin: 0; }
+  .price { font-weight: 700; color: #0f766e; }
+  .qty-badge { background: #eef2ff; padding: 6px 10px; border-radius: 6px; font-weight: 600; color: #312e81; }
+  .summary { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 6px 18px rgba(15,23,42,.06); }
+  .summary-row { display: flex; justify-content: space-between; margin: 10px 0; color: #374151; }
+  .checkout-btn { display: block; width: 100%; text-align: center; padding: 12px; background: linear-gradient(90deg,#6b6be8,#7c4bdb); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; }
+  .empty { text-align: center; padding: 60px 20px; color: #64748b; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section>
+  <div style="text-align:center; margin-bottom:24px;">
+    <h2>🛒 My Cart</h2>
+    <p class="text-muted">Review items before checkout</p>
+  </div>
+
+  {% if products %}
+  <div class="cart-grid">
+
+        <!-- PRODUCT LIST -->
+        <section>
+            {% for item in products %}
+            <article class="product-row">
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" class="product-thumb">
+                {% else %}
+                    <div class="product-thumb"></div>
+                {% endif %}
+
+                <div class="product-meta">
+                    <p class="product-name">{{ item.product.name }}</p>
+                    <p>Qty: <span class="qty-badge">{{ item.quantity }}</span></p>
+                </div>
+
+                <div>
+                    <p class="price">₹ {{ item.subtotal }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+
+        <!-- ORDER SUMMARY -->
+        <aside class="summary">
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span>{{ products|length }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹ {{ total }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>Calculated at checkout</span>
+            </div>
+
+            <hr>
+
+            <div class="summary-row" style="font-weight:800; font-size:18px;">
+                <span>Total</span>
+                <span>₹ {{ total }}</span>
+            </div>
+
+            <a href="{% url 'place_order' %}" class="checkout-btn">
+                Proceed to Checkout
+            </a>
+        </aside>
+
+  </div>
+
+  {% else %}
+  <div class="empty">
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added anything yet.</p>
+    <a href="/collections/" class="checkout-btn" style="display:inline-block;width:auto;margin-top:16px;">
+      Continue Shopping
+    </a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
